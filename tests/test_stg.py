@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import time
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -10,6 +11,20 @@ import torch
 from selectarena.methods import stg_engine as engine
 from selectarena.methods.stg_policy import corrected_choice as guarded_choice
 from selectarena.methods.stg_policy import make_selector, next_lambda
+
+
+def test_benchmark_and_standard_pipelines_disable_padding():
+    from selectarena.benchmark.fs_config import selector_and_config_from_string
+    from selectarena.config import load_benchmark_config
+
+    config = load_benchmark_config(Path(__file__).parents[1] / "configs/benchmark_stg.yaml")
+    pipelines = config.feature_selection.pipelines()
+    assert len(pipelines) == 5
+    for pipeline in pipelines:
+        assert pipeline.endswith("__nofallback")
+        for name in (pipeline, pipeline.removesuffix("__nofallback")):
+            selector, _ = selector_and_config_from_string(preprocessing_name=name)
+            assert selector.name == "STGFeatureSelector" and selector.skip_random_fallback
 
 
 def row(loss, counts, kind="calibrated", lam=1.0):

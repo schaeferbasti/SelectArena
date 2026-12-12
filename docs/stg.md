@@ -52,6 +52,11 @@ python scripts/run_benchmark.py eval --config configs/benchmark_stg.yaml
 python scripts/run_extra_benchmark.py collect --config configs/benchmark_stg.yaml
 ```
 
+The evaluation explicitly sets `no_fallback: true`. SelectArena labels these results
+`STG [nofallback]` and excludes ablations by default. Pass `--include-ablations` to
+`scripts/run_generate_website_artifacts.py` when previewing this evaluation locally.
+STG also disables random padding internally for callers using the standard registry name.
+
 The configuration requests r0f0, r0f1 and r0f2, all five predictors, five budgets,
 stability resampling and Gaussian noise validity tests. The full search has a 3,600-second
 selection budget with a 120-second cap per trial fit. Deadlines are cooperative.
