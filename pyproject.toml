@@ -50,6 +50,9 @@ dependencies = [
   "lassonet>=0.0.22",
   # CD-PFN (CDPFNFeatureSelector).
   "varselpfn>=0.2.0",
+  "torch>=2.2",
+  "filelock>=3.13",
+  "pytabkit>=1.8,<2",
 ]
 
 [project.optional-dependencies]

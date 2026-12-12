@@ -28,6 +28,7 @@ NAME_TO_MODULE_MAP: dict[str, str] = {
     "LassoFeatureSelector": "lasso",
     "LassoNetFeatureSelector": "lasso_net",
     "LGBMGainFeatureSelector": "lgbm_gain",
+    "STGFeatureSelector": "stg",
     "MarkovBlanketFeatureSelector": "markov_blanket",
     "MIFeatureSelector": "mi",
     "mRMRFeatureSelector": "mrmr",
@@ -91,6 +92,7 @@ PAPER_NAMES: dict[str, str] = {
     "LassoFeatureSelector": "Lasso",
     "LassoNetFeatureSelector": "LassoNet",
     "LGBMGainFeatureSelector": "LGBMGain",
+    "STGFeatureSelector": "STG",
     "MarkovBlanketFeatureSelector": "MarkovBlanket",
     "MIFeatureSelector": "MI",
     "mRMRFeatureSelector": "mRMR",
@@ -119,6 +121,7 @@ METHOD_PAPERS: dict[str, str] = {
     "LGBMGainFeatureSelector": (  # Ke et al., 2017
         "https://proceedings.neurips.cc/paper_files/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf"
     ),
+    "STGFeatureSelector": "https://proceedings.mlr.press/v119/yamada20a.html",  # Yamada et al., 2020 (ICML)
     "LOCOFeatureSelector": "https://arxiv.org/abs/1604.04173",  # Lei et al., 2017 (Appendix B.4.7)
     "MarkovBlanketFeatureSelector": "http://ilpubs.stanford.edu:8090/208/",  # Koller & Sahami, 1996
     "mRMRFeatureSelector": "https://doi.org/10.1109/TPAMI.2005.159",  # Peng et al., 2005
@@ -158,6 +161,7 @@ METHOD_SUBGROUPS: dict[str, str] = {
     "LassoFeatureSelector": "Regularization",
     "LassoNetFeatureSelector": "Regularization",
     "LGBMGainFeatureSelector": "Tree",
+    "STGFeatureSelector": "Regularization",
     "LOCOFeatureSelector": "Leave-one-out",
     "MarkovBlanketFeatureSelector": "Backward search",
     "mRMRFeatureSelector": "Information theory",
