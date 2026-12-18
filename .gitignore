@@ -6,6 +6,7 @@ configs/cluster.yaml
 configs/*.yaml
 configs/*.json
 !configs/benchmark.yaml
+!configs/benchmark_stg.yaml
 !configs/cluster.example.yaml
 !configs/cluster.oar.example.yaml
 !configs/cluster.local.example.yaml
@@ -22,6 +23,7 @@ dist/
 .ruff_cache/
 
 # AutoGluon / benchmark artifacts
+.stg-cache/
 AutogluonModels/
 *.pkl
 examples/local_run/
